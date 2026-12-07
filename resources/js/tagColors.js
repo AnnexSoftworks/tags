@@ -14,10 +14,13 @@ export const tagColors = {
     purple: { chip: 'bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-200', swatch: 'bg-purple-500' },
 };
 
-// Chip classes for a palette color, in either mode. Anything else (no color, or a hex color
-// from advanced mode) is gray, and chipStyle() colors hex chips on top.
+// Chip classes for a palette color, in either mode, with a 1px border in the chip's text color at
+// 12% opacity, so every chip gets an edge that suits its fill. Anything else (no color, or a hex
+// color from advanced mode) is gray, and chipStyle() colors hex chips on top.
 export function chipClass(color) {
-    return (tagColors[color] ?? tagColors.gray).chip;
+    const palette = tagColors[color] ?? tagColors.gray;
+
+    return `border border-current/[0.12] ${palette.chip}`;
 }
 
 // Inline styles for a hex color from advanced mode's color picker, e.g. '#eb5e41', with black
